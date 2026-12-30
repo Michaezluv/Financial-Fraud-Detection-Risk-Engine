@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fraud-detection-risk-engine"
+version = "1.0.0"
+description = "Financial fraud detection and sovereign risk analytics engine"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "Risk Analytics Engineering" }]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["data*", "src*", "api*", "dashboard*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "src"]
+addopts = "-q --strict-markers"
+filterwarnings = [
+  "ignore::UserWarning",
+  "ignore::FutureWarning",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
